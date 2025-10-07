@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="theme-color" content="#667eea">
+    <title>Tower Stack - Three.js</title>
+    <link rel="manifest" href="manifest.json">
+    <link rel="apple-touch-icon" href="icon-192.png">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Menu d'accueil -->
+    <div id="home-menu">
+        <div class="menu-content">
+            <h1 class="game-title">
+                <span class="title-word">TOWER</span>
+                <span class="title-word">STACK</span>
+            </h1>
+            <div class="best-score-display">
+                <div class="trophy-icon">🏆</div>
+                <div class="best-score-text">
+                    <span class="label">Meilleur Score</span>
+                    <span class="score-value" id="best-score-menu">0</span>
+                </div>
+            </div>
+            <button id="start-btn" class="glow-button">
+                <span class="button-text">LANCER LE JEU</span>
+                <span class="button-glow"></span>
+            </button>
+            <div class="instructions-preview">
+                <p>📱 Touchez l'écran pour placer les blocs</p>
+                <p>🎯 Alignez parfaitement pour construire la tour la plus haute !</p>
+            </div>
+        </div>
+        <div class="particles-container" id="particles"></div>
+    </div>
+
+    <!-- Interface de jeu -->
+    <div id="game-ui" class="hidden">
+        <div id="score">Score: 0</div>
+        <div id="best-score-game">Meilleur: <span id="best-score-value">0</span></div>
+        <div id="instructions">Touchez pour placer un bloc</div>
+    </div>
+
+    <!-- Game Over -->
+    <div id="game-over" class="hidden">
+        <div class="game-over-content">
+            <h2 class="game-over-title">GAME OVER</h2>
+            <div class="final-score-container">
+                <p class="final-score-label">Score Final</p>
+                <p class="final-score-number" id="final-score">0</p>
+            </div>
+            <div id="new-record" class="hidden new-record">
+                🎉 NOUVEAU RECORD ! 🎉
+            </div>
+            <div class="button-group">
+                <button id="restart-btn" class="game-button primary">
+                    <span>🔄 Rejouer</span>
+                </button>
+                <button id="menu-btn" class="game-button secondary">
+                    <span>🏠 Menu</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="game.js"></script>
+</body>
+</html>
